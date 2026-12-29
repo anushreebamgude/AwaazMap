@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farming Guidance | AwaazMap</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .guidance-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.guidance-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🌾 AwaazMap - Farming Guidance</h2>
+    <a href="/module/agriculture">Back to Agriculture</a>
+</header>
+
+<main class="farming-container">
+
+    <h1>Smart Farming Guidance</h1>
+
+    <p>
+        Explore useful farming practices to support
+        healthy crops and sustainable agriculture.
+    </p>
+
+    
+<section class="guidance-grid">
+
+    <a href="/farming/land-preparation" class="guidance-card">
+        <h2>🚜 Land Preparation</h2>
+        <p>Prepare the field by removing unwanted weeds, loosening the soil and making suitable seedbeds.</p>
+        <b>Click to explore →</b>
+    </a>
+
+    <a href="/farming/seed-selection" class="guidance-card">
+        <h2>🌱 Seed Selection</h2>
+        <p>Choose healthy, quality seeds suitable for the local climate, soil and growing season.</p>
+        <b>Click to explore →</b>
+    </a>
+
+    <a href="/farming/irrigation" class="guidance-card">
+        <h2>💧 Irrigation Management</h2>
+        <p>Provide water according to crop requirements. Use efficient irrigation methods to reduce water waste.</p>
+        <b>Click to explore →</b>
+    </a>
+
+    <a href="/farming/fertilizer" class="guidance-card">
+        <h2>🌿 Fertilizer Management</h2>
+        <p>Use soil-test-based fertilizers and suitable organic manure to maintain soil fertility.</p>
+        <b>Click to explore →</b>
+    </a>
+
+    <a href="/farming/pest-management" class="guidance-card">
+        <h2>🐛 Pest Management</h2>
+        <p>Monitor crops regularly and identify pests early. Follow recommended integrated pest management practices.</p>
+        <b>Click to explore →</b>
+    </a>
+
+    <a href="/farming/harvesting" class="guidance-card">
+        <h2>🌾 Harvesting and Storage</h2>
+        <p>Harvest crops at the appropriate maturity stage. Dry and store produce properly to maintain quality.</p>
+        <b>Click to explore →</b>
+    </a>
+
+</section>
+
+
+    <div class="farming-note">
+        <h3>💡 Important Farming Tips</h3>
+        <ul>
+            <li>Follow crop rotation where suitable.</li>
+            <li>Check weather conditions before farm activities.</li>
+            <li>Conserve water and protect soil health.</li>
+            <li>Seek local agricultural expert guidance when needed.</li>
+        </ul>
+    </div>
+
+    <p>
+        <i>Note: Farming practices should be adapted to local
+        soil, climate and crop conditions.</i>
+    </p>
+
+</main>
+
+</body>
+</html>

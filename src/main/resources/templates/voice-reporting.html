@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Reporting | AwaazMap</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .voice-page {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .voice-card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            border: 1px solid #ddd;
+            box-shadow: 0 3px 12px #00000010;
+            margin-top: 25px;
+        }
+
+        .voice-card h1 {
+            color: #287a42;
+        }
+
+        .voice-label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        .voice-select,
+        .voice-textarea,
+        .voice-input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        .voice-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .voice-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .voice-btn {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .start-btn,
+        .submit-btn {
+            background: #287a42;
+            color: white;
+        }
+
+        .stop-btn {
+            background: #c0392b;
+            color: white;
+        }
+
+        .voice-status {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #f1f8f2;
+            color: #287a42;
+        }
+
+        .voice-note {
+            color: #666;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 600px) {
+            .voice-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a class="brand" href="/dashboard">
+        📍 AwaazMap
+        <small>Every Voice Matters</small>
+    </a>
+
+    <nav>
+        <a href="/module/community">Community</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+</header>
+
+<main class="voice-page">
+
+    <a class="back-link" href="/module/community">
+        ← Back to Community
+    </a>
+
+    <section class="voice-card">
+
+        <h1>🎙️ Voice-Based Reporting</h1>
+
+        <p>
+            Speak in your preferred language and convert
+            your complaint into editable text.
+        </p>
+
+        <label class="voice-label" for="language">
+            Select Language
+        </label>
+
+        <select id="language" class="voice-select">
+            <option value="mr-IN">Marathi</option>
+            <option value="hi-IN">Hindi</option>
+            <option value="en-IN">English</option>
+        </select>
+
+        <label class="voice-label" for="location">
+            Complaint Location
+        </label>
+
+        <input type="text"
+               id="location"
+               class="voice-input"
+               placeholder="Enter your location">
+
+        <div class="voice-buttons">
+
+            <button type="button"
+                    class="voice-btn start-btn"
+                    id="startBtn">
+                🎤 Start Recording
+            </button>
+
+            <button type="button"
+                    class="voice-btn stop-btn"
+                    id="stopBtn"
+                    disabled>
+                ⏹ Stop Recording
+            </button>
+
+        </div>
+
+        <div class="voice-status" id="voiceStatus" role="status" aria-live="polite">
+            Ready to record your complaint.
+        </div>
+
+        <label class="voice-label" for="complaintText">
+            Your Complaint (Editable)
+        </label>
+
+        <textarea id="complaintText"
+                  class="voice-textarea"
+                  placeholder="Your spoken complaint will appear here. You can also type your complaint manually."></textarea>
+
+        <p class="voice-note">
+            Please review and correct the text before submitting.
+        </p>
+
+        <div class="voice-buttons">
+
+            <button type="button"
+                    class="voice-btn submit-btn"
+                    id="submitBtn">
+                Submit Complaint
+            </button>
+
+        </div>
+
+        <p class="voice-note" id="submitMessage">
+            Complaint submission will be connected to the backend API.
+        </p>
+
+    </section>
+
+</main>
+
+<script>
+    const startBtn = document.getElementById("startBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const language = document.getElementById("language");
+    const complaintText = document.getElementById("complaintText");
+    const voiceStatus = document.getElementById("voiceStatus");
+    const submitBtn = document.getElementById("submitBtn");
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    let recognition;
+    let isRecording = false;
+    let finalTranscript = "";
+
+    if (!SpeechRecognition) {
+
+        startBtn.disabled = true;
+
+        voiceStatus.textContent =
+            "Speech recognition is not supported in this browser. You can type your complaint manually.";
+
+    } else {
+
+        recognition = new SpeechRecognition();
+
+        recognition.continuous = true;
+        recognition.interimResults = true;
+
+        recognition.onstart = function () {
+            isRecording = true;
+            finalTranscript = "";
+            complaintText.value = "";
+
+            voiceStatus.textContent = "🎙️ Listening... Speak now.";
+
+            startBtn.disabled = true;
+            stopBtn.disabled = false;
+            language.disabled = true;
+        };
+
+        recognition.onresult = function (event) {
+
+            let interimTranscript = "";
+
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+
+                const transcript = event.results[i][0].transcript;
+
+                if (event.results[i].isFinal) {
+                    finalTranscript += transcript + " ";
+                } else {
+                    interimTranscript += transcript;
+                }
+            }
+
+            complaintText.value =
+                finalTranscript + interimTranscript;
+        };
+
+        recognition.onerror = function (event) {
+
+            voiceStatus.textContent =
+                "Recording error: " + event.error +
+                ". You can type your complaint manually.";
+
+        };
+
+        recognition.onend = function () {
+
+            isRecording = false;
+
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+            language.disabled = false;
+
+            if (complaintText.value.trim()) {
+                voiceStatus.textContent =
+                    "Recording finished. Please review your complaint.";
+            } else {
+                voiceStatus.textContent =
+                    "Recording stopped. You can try again or type your complaint.";
+            }
+        };
+
+        startBtn.addEventListener("click", function () {
+
+            if (isRecording) return;
+
+            recognition.lang = language.value;
+
+            try {
+                recognition.start();
+            } catch (error) {
+                voiceStatus.textContent =
+                    "Unable to start recording. Please try again.";
+            }
+
+        });
+
+        stopBtn.addEventListener("click", function () {
+
+            if (recognition && isRecording) {
+                recognition.stop();
+            }
+
+        });
+
+    }
+
+    submitBtn.addEventListener("click", function () {
+
+        const location =
+            document.getElementById("location").value.trim();
+
+        const complaint = complaintText.value.trim();
+
+        if (!location || !complaint) {
+            voiceStatus.textContent =
+                "Please enter your location and complaint.";
+            return;
+        }
+
+        document.getElementById("submitMessage").textContent =
+            "Your complaint is ready. Backend submission API is not connected yet.";
+
+    });
+</script>
+
+</body>
+</html>

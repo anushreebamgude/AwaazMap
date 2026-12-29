@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agriculture | AwaazMap</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .submodule-card {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .submodule-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>🌱 AwaazMap Agriculture</h2>
+    <a href="/dashboard">Back to Dashboard</a>
+</header>
+
+<main>
+    <h1>Agriculture Information</h1>
+    <p>Explore all agriculture services and information.</p>
+
+    <section class="crop-grid">
+
+        <a href="/module/agriculture/crop-information"
+           class="crop-card submodule-card">
+            <h2>🌾 Crop Information</h2>
+            <p>Explore different crops, their seasons, soil requirements and cultivation details.</p>
+            <p><b>Click to explore →</b></p>
+        </a>
+
+        <a href="/module/agriculture/seasonal-crops"
+           class="crop-card submodule-card">
+            <h2>🌦️ Seasonal Crops</h2>
+            <p>Learn about Kharif, Rabi and Zaid crops and their growing seasons.</p>
+            <p><b>Click to explore →</b></p>
+        </a>
+
+        <a href="/module/agriculture/weather-updates"
+           class="crop-card submodule-card">
+            <h2>🌤️ Weather Updates</h2>
+            <p>Check current weather conditions and updates for your location.</p>
+            <p><b>Click to explore →</b></p>
+        </a>
+
+        <a href="/module/agriculture/soil-information"
+           class="crop-card submodule-card">
+            <h2>🌱 Soil Information</h2>
+            <p>Discover different soil types, their properties and suitable crops.</p>
+            <p><b>Click to explore →</b></p>
+        </a>
+
+        <a href="/module/agriculture/farming-guidance"
+           class="crop-card submodule-card">
+            <h2>🚜 Farming Guidance</h2>
+            <p>Get useful guidance about seeds, irrigation, fertilizers and crop management.</p>
+            <p><b>Click to explore →</b></p>
+        </a>
+
+    </section>
+</main>
+
+</body>
+</html>

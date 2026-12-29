@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Details | AwaazMap</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .details-page {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .details-card {
+            background: white;
+            padding: 25px;
+            margin-top: 20px;
+            border-radius: 14px;
+            border: 1px solid #ddd;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .details-card h2 {
+            color: #287a42;
+        }
+
+        .details-card p {
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #287a42;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a class="brand" href="/dashboard">
+        📍 AwaazMap
+        <small>Every Voice Matters</small>
+    </a>
+
+    <nav>
+        <a href="/module/agriculture">Agriculture</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+</header>
+
+<main class="details-page">
+
+    <!-- Dynamic Back Button -->
+    <a class="back-link"
+   th:href="@{/module/agriculture/{page}(page=${backPage})}">
+    ← Back to Previous Page
+</a>
+
+    <h1 th:text="${#strings.capitalize(cropName)} + ' – Crop Details'">
+        Rice – Crop Details
+    </h1>
+
+    <div class="details-card">
+
+        <h2>Crop Description</h2>
+        <p th:text="${description}">
+            Crop description will appear here.
+        </p>
+
+        <h2>Growing Season</h2>
+        <p>
+            Kharif season is the main rice-growing season
+            in many parts of India.
+        </p>
+
+        <h2>Soil Requirements</h2>
+        <p>
+            Rice grows well in clayey and alluvial soils
+            that can retain moisture.
+        </p>
+
+        <h2>Water Requirements</h2>
+        <p>
+            Rice generally needs adequate water.
+            Irrigation depends on rainfall, soil and cultivation method.
+        </p>
+
+        <h2>Farming Guidance</h2>
+        <p>
+            Use suitable seeds, prepare the field properly,
+            manage water carefully and monitor crop health.
+        </p>
+
+        <h2>Harvesting</h2>
+        <p>
+            Harvest when the crop reaches maturity
+            and the grains are ready.
+        </p>
+
+    </div>
+
+</main>
+
+</body>
+</html>

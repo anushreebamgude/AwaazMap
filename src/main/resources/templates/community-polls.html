@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polls & Updates | AwaazMap</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .poll-page {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .poll-card, .update-card {
+            background: white;
+            padding: 22px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+        .poll-option {
+            display: block;
+            margin: 14px 0;
+            padding: 12px;
+            background: #f5f7f5;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .poll-option input {
+            margin-right: 10px;
+        }
+
+        .poll-button {
+            background: #245b3d;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .poll-button:disabled {
+            background: #888;
+            cursor: not-allowed;
+        }
+
+        .result-bar {
+            height: 12px;
+            background: #e5e5e5;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 7px;
+        }
+
+        .result-fill {
+            height: 100%;
+            background: #39865b;
+            width: 0%;
+        }
+
+        .result-row {
+            margin: 15px 0;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #245b3d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .poll-message {
+            color: #245b3d;
+            margin-top: 12px;
+        }
+
+        .update-date {
+            color: #777;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Community & Awaaz</h2>
+</header>
+
+<main class="poll-page">
+
+    <a th:href="@{/module/community}" class="back-button">
+        ← Back to Community
+    </a>
+
+    <h1>Polls & Updates</h1>
+    <p>Participate in community polls and stay informed.</p>
+
+    <section class="poll-card">
+
+        <h2>Active Community Poll</h2>
+
+        <h3>Which issue should receive more attention in your area?</h3>
+
+        <p>Select one option and submit your vote.</p>
+
+        <form id="pollForm">
+
+            <label class="poll-option">
+                <input type="radio" name="vote" value="Cleanliness">
+                Better cleanliness and waste management
+            </label>
+
+            <label class="poll-option">
+                <input type="radio" name="vote" value="Roads">
+                Road repair and maintenance
+            </label>
+
+            <label class="poll-option">
+                <input type="radio" name="vote" value="Water">
+                Water supply and conservation
+            </label>
+
+            <label class="poll-option">
+                <input type="radio" name="vote" value="Streetlights">
+                Streetlight maintenance
+            </label>
+
+            <button type="submit" class="poll-button" id="voteButton">
+                Submit Vote
+            </button>
+
+        </form>
+
+        <p id="pollMessage" class="poll-message"></p>
+
+        <div id="pollResults" hidden>
+
+            <h3>Poll Results</h3>
+
+            <div class="result-row">
+                <strong>Cleanliness</strong>
+                <span id="cleanlinessPercent">0%</span>
+                <div class="result-bar">
+                    <div class="result-fill" id="cleanlinessBar"></div>
+                </div>
+            </div>
+
+            <div class="result-row">
+                <strong>Roads</strong>
+                <span id="roadsPercent">0%</span>
+                <div class="result-bar">
+                    <div class="result-fill" id="roadsBar"></div>
+                </div>
+            </div>
+
+            <div class="result-row">
+                <strong>Water</strong>
+                <span id="waterPercent">0%</span>
+                <div class="result-bar">
+                    <div class="result-fill" id="waterBar"></div>
+                </div>
+            </div>
+
+            <div class="result-row">
+                <strong>Streetlights</strong>
+                <span id="streetlightsPercent">0%</span>
+                <div class="result-bar">
+                    <div class="result-fill" id="streetlightsBar"></div>
+                </div>
+            </div>
+
+            <p id="totalVotes"></p>
+
+        </div>
+
+    </section>
+
+    <h2>Community Updates</h2>
+
+    <div class="update-card">
+        <h3>Community Cleanliness Awareness</h3>
+        <p>Residents are encouraged to share ideas for maintaining clean public spaces.</p>
+        <p class="update-date">Sample community update</p>
+    </div>
+
+    <div class="update-card">
+        <h3>Water Conservation Awareness</h3>
+        <p>Share practical ways to reduce water wastage in your neighbourhood.</p>
+        <p class="update-date">Sample community update</p>
+    </div>
+
+</main>
+
+<script>
+    const votes = {
+        Cleanliness: 8,
+        Roads: 5,
+        Water: 7,
+        Streetlights: 4
+    };
+
+    const pollForm = document.getElementById("pollForm");
+    const pollMessage = document.getElementById("pollMessage");
+    const voteButton = document.getElementById("voteButton");
+    const pollResults = document.getElementById("pollResults");
+
+    pollForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const selected = document.querySelector('input[name="vote"]:checked');
+
+        if (!selected) {
+            pollMessage.textContent = "Please select an option before voting.";
+            return;
+        }
+
+        votes[selected.value]++;
+
+        showResults();
+
+        pollMessage.textContent =
+            "Your vote has been counted on this page. Backend storage is not connected yet.";
+
+        voteButton.disabled = true;
+        voteButton.textContent = "Vote Submitted";
+        document.querySelectorAll('input[name="vote"]').forEach(input => {
+            input.disabled = true;
+        });
+    });
+
+    function showResults() {
+        const total = Object.values(votes).reduce((sum, value) => sum + value, 0);
+
+        const options = {
+            Cleanliness: "cleanliness",
+            Roads: "roads",
+            Water: "water",
+            Streetlights: "streetlights"
+        };
+
+        Object.keys(options).forEach(option => {
+            const percentage = Math.round((votes[option] / total) * 100);
+            const id = options[option];
+
+            document.getElementById(id + "Percent").textContent = percentage + "%";
+            document.getElementById(id + "Bar").style.width = percentage + "%";
+        });
+
+        document.getElementById("totalVotes").textContent =
+            "Total votes: " + total;
+
+        pollResults.hidden = false;
+    }
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farming Guidance Details | AwaazMap</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .farming-details-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .farming-details-card {
+            background: #f1f8e9;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #c5d6b9;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .farming-details-card h2 {
+            color: #315b35;
+        }
+
+        .farming-details-card p,
+        .farming-details-card li {
+            line-height: 1.8;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #238b45;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🌾 AwaazMap - Farming Guidance</h2>
+</header>
+
+<main class="farming-details-container">
+
+    <div class="farming-details-card">
+
+        <div th:if="${topic == 'land-preparation'}">
+            <h2>🚜 Land Preparation</h2>
+            <p>Land preparation creates suitable conditions for seed germination and crop growth.</p>
+            <h3>Important Practices</h3>
+            <ul>
+                <li>Remove unwanted weeds and crop residues.</li>
+                <li>Loosen and level the soil where required.</li>
+                <li>Prepare suitable seedbeds.</li>
+                <li>Maintain proper soil moisture.</li>
+            </ul>
+        </div>
+
+        <div th:if="${topic == 'seed-selection'}">
+            <h2>🌱 Seed Selection</h2>
+            <p>Good-quality seeds help establish healthy crops.</p>
+            <h3>Important Practices</h3>
+            <ul>
+                <li>Select seeds suitable for the local climate.</li>
+                <li>Choose certified seeds from reliable sources.</li>
+                <li>Check seed quality and germination.</li>
+                <li>Follow recommended sowing practices.</li>
+            </ul>
+        </div>
+
+        <div th:if="${topic == 'irrigation'}">
+            <h2>💧 Irrigation Management</h2>
+            <p>Irrigation provides crops with the water they need to grow.</p>
+            <h3>Important Practices</h3>
+            <ul>
+                <li>Understand the water requirements of each crop.</li>
+                <li>Use drip or sprinkler irrigation where suitable.</li>
+                <li>Avoid unnecessary water wastage.</li>
+                <li>Monitor soil moisture regularly.</li>
+            </ul>
+        </div>
+
+        <div th:if="${topic == 'fertilizer'}">
+            <h2>🌿 Fertilizer Management</h2>
+            <p>Proper nutrient management supports healthy plant growth and soil fertility.</p>
+            <h3>Important Practices</h3>
+            <ul>
+                <li>Conduct soil testing before fertilizer application.</li>
+                <li>Use fertilizers according to crop requirements.</li>
+                <li>Add suitable compost and organic manure.</li>
+                <li>Avoid excessive fertilizer application.</li>
+            </ul>
+        </div>
+
+        <div th:if="${topic == 'pest-management'}">
+            <h2>🐛 Pest Management</h2>
+            <p>Integrated Pest Management (IPM) combines different methods to manage crop pests responsibly.</p>
+            <h3>Important Practices</h3>
+            <ul>
+                <li>Inspect crops regularly.</li>
+                <li>Identify pests correctly before taking action.</li>
+                <li>Use suitable biological and cultural control methods.</li>
+                <li>Follow agricultural expert advice for pest control.</li>
+            </ul>
+        </div>
+
+        <div th:if="${topic == 'harvesting'}">
+            <h2>🌾 Harvesting and Storage</h2>
+            <p>Proper harvesting and storage help maintain crop quality and reduce post-harvest losses.</p>
+            <h3>Important Practices</h3>
+            <ul>
+                <li>Harvest crops at the appropriate maturity stage.</li>
+                <li>Clean and dry harvested produce properly.</li>
+                <li>Store produce in clean, dry conditions.</li>
+                <li>Protect stored crops from pests and moisture.</li>
+            </ul>
+        </div>
+
+        <a th:href="@{/module/agriculture/farming-guidance}" class="back-link">
+            ← Back to Farming Guidance
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>

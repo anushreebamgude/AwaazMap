@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soil Details | AwaazMap</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .soil-details-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .soil-details-card {
+            background: #f1f8e9;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #c5d6b9;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .soil-details-card h2 {
+            color: #315b35;
+        }
+
+        .soil-details-card p,
+        .soil-details-card li {
+            line-height: 1.8;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #238b45;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🌱 AwaazMap - Soil Information</h2>
+</header>
+
+<main class="soil-details-container">
+
+    <div class="soil-details-card">
+
+        <h2 th:if="${soilType == 'alluvial'}">🌾 Alluvial Soil</h2>
+        <h2 th:if="${soilType == 'black'}">🌱 Black Soil</h2>
+        <h2 th:if="${soilType == 'red'}">🍃 Red Soil</h2>
+        <h2 th:if="${soilType == 'laterite'}">🏜️ Laterite Soil</h2>
+        <h2 th:if="${soilType == 'sandy'}">🌿 Sandy Soil</h2>
+        <h2 th:if="${soilType == 'clayey'}">🌳 Clayey Soil</h2>
+
+        <div th:if="${soilType == 'alluvial'}">
+            <h3>Characteristics</h3>
+            <p>Alluvial soil is formed by the deposition of sediments carried by rivers. It is generally fertile and rich in minerals.</p>
+            <h3>Suitable Crops</h3>
+            <p>Rice, wheat, sugarcane, maize and pulses.</p>
+            <h3>Farming Tips</h3>
+            <p>Maintain soil nutrients through crop rotation and suitable organic manure.</p>
+        </div>
+
+        <div th:if="${soilType == 'black'}">
+            <h3>Characteristics</h3>
+            <p>Black soil is clay-rich and has a high capacity to retain moisture.</p>
+            <h3>Suitable Crops</h3>
+            <p>Cotton, soybean, sorghum and pulses.</p>
+            <h3>Farming Tips</h3>
+            <p>Ensure proper drainage and avoid excessive irrigation.</p>
+        </div>
+
+        <div th:if="${soilType == 'red'}">
+            <h3>Characteristics</h3>
+            <p>Red soil gets its colour from iron compounds. It is commonly found in several parts of India.</p>
+            <h3>Suitable Crops</h3>
+            <p>Groundnut, millets and pulses.</p>
+            <h3>Farming Tips</h3>
+            <p>Add organic matter and suitable fertilizers to improve soil fertility.</p>
+        </div>
+
+        <div th:if="${soilType == 'laterite'}">
+            <h3>Characteristics</h3>
+            <p>Laterite soil develops in regions with heavy rainfall and intense leaching.</p>
+            <h3>Suitable Crops</h3>
+            <p>Tea, coffee, cashew and certain plantation crops.</p>
+            <h3>Farming Tips</h3>
+            <p>Use compost and suitable soil conservation practices.</p>
+        </div>
+
+        <div th:if="${soilType == 'sandy'}">
+            <h3>Characteristics</h3>
+            <p>Sandy soil has coarse particles and allows water to drain quickly.</p>
+            <h3>Suitable Crops</h3>
+            <p>Groundnut, watermelon and millets.</p>
+            <h3>Farming Tips</h3>
+            <p>Add organic matter to improve moisture and nutrient retention.</p>
+        </div>
+
+        <div th:if="${soilType == 'clayey'}">
+            <h3>Characteristics</h3>
+            <p>Clayey soil has very fine particles and retains considerable water.</p>
+            <h3>Suitable Crops</h3>
+            <p>Rice and other crops suited to moist soil conditions.</p>
+            <h3>Farming Tips</h3>
+            <p>Maintain proper drainage and avoid working the soil when it is too wet.</p>
+        </div>
+
+        <a th:href="@{/module/agriculture/soil-information}" class="back-link">
+            ← Back to Soil Information
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>

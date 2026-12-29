@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonymous Community Validation | AwaazMap</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .validation-page {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .validation-card {
+            background: white;
+            padding: 24px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+        .validation-option {
+            display: block;
+            padding: 12px;
+            margin: 12px 0;
+            background: #f5f7f5;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .validation-option input {
+            margin-right: 10px;
+        }
+
+        .validation-button {
+            background: #245b3d;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .validation-message {
+            color: #245b3d;
+            margin-top: 14px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #245b3d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .privacy-note {
+            background: #eef6ef;
+            padding: 13px;
+            border-radius: 7px;
+            margin: 18px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Community & Awaaz</h2>
+</header>
+
+<main class="validation-page">
+
+    <a th:href="@{/module/community}" class="back-button">
+        ← Back to Community
+    </a>
+
+    <h1>Anonymous Community Validation</h1>
+
+    <p>
+        Help the community review reported issues and provide
+        feedback based on what you know.
+    </p>
+
+    <div class="privacy-note">
+        <strong>Privacy Notice:</strong>
+        This prototype does not display your name alongside a validation.
+        Actual anonymous submission and identity protection require backend implementation.
+    </div>
+
+    <section class="validation-card">
+
+        <h2>Report: Damaged Road</h2>
+
+        <p><strong>Category:</strong> Road Infrastructure</p>
+        <p><strong>Location:</strong> Sample residential area</p>
+
+        <p>
+            <strong>Description:</strong>
+            A community member has reported damaged road conditions
+            and requested inspection and repairs.
+        </p>
+
+        <hr>
+
+        <h3>Can you confirm this issue?</h3>
+
+        <form id="validationForm">
+
+            <label class="validation-option">
+                <input type="radio" name="validation" value="confirmed" required>
+                I have observed this issue.
+            </label>
+
+            <label class="validation-option">
+                <input type="radio" name="validation" value="not-observed">
+                I have not observed this issue.
+            </label>
+
+            <label class="validation-option">
+                <input type="radio" name="validation" value="unsure">
+                I am not sure.
+            </label>
+
+            <button type="submit" class="validation-button">
+                Submit Validation
+            </button>
+
+        </form>
+
+        <p id="validationMessage" class="validation-message"></p>
+
+        <p>
+            <strong>Sample community responses:</strong>
+            <span id="responseCount">5</span>
+        </p>
+
+    </section>
+
+</main>
+
+<script>
+    const validationForm = document.getElementById("validationForm");
+    const validationMessage = document.getElementById("validationMessage");
+    const responseCount = document.getElementById("responseCount");
+
+    validationForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const selected = document.querySelector(
+            'input[name="validation"]:checked'
+        );
+
+        if (!selected) {
+            validationMessage.textContent = "Please select an option.";
+            return;
+        }
+
+        responseCount.textContent =
+            Number(responseCount.textContent) + 1;
+
+        validationMessage.textContent =
+            "Thank you! Your response was added to this page. Backend storage is not connected yet.";
+
+        validationForm.querySelectorAll("input").forEach(input => {
+            input.disabled = true;
+        });
+
+        validationForm.querySelector("button").disabled = true;
+    });
+</script>
+
+</body>
+</html>

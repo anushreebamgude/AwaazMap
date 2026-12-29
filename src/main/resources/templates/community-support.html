@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support a Report | AwaazMap</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .support-page {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .report-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+        .support-button {
+            background: #245b3d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .support-button:disabled {
+            background: #888;
+            cursor: not-allowed;
+        }
+
+        .support-count {
+            color: #245b3d;
+            font-weight: bold;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #245b3d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Community & Awaaz</h2>
+</header>
+
+<main class="support-page">
+
+    <a th:href="@{/module/community}" class="back-button">
+        ← Back to Community
+    </a>
+
+    <h1>Support a Community Report</h1>
+    <p>Show support for concerns shared by community members.</p>
+
+    <div class="report-card">
+        <h3>Damaged Road Near Residential Area</h3>
+        <p><strong>Category:</strong> Road Infrastructure</p>
+        <p><strong>Location:</strong> Sample residential area</p>
+        <p>Residents have reported damaged road conditions and requested repairs.</p>
+
+        <p class="support-count">
+            Supports: <span id="count1">12</span>
+        </p>
+
+        <button class="support-button" onclick="supportReport('count1', this)">
+            Support Report
+        </button>
+    </div>
+
+    <div class="report-card">
+        <h3>Irregular Garbage Collection</h3>
+        <p><strong>Category:</strong> Cleanliness</p>
+        <p><strong>Location:</strong> Sample local area</p>
+        <p>Residents have requested regular garbage collection services.</p>
+
+        <p class="support-count">
+            Supports: <span id="count2">18</span>
+        </p>
+
+        <button class="support-button" onclick="supportReport('count2', this)">
+            Support Report
+        </button>
+    </div>
+
+    <div class="report-card">
+        <h3>Streetlight Maintenance Required</h3>
+        <p><strong>Category:</strong> Public Infrastructure</p>
+        <p><strong>Location:</strong> Sample neighbourhood</p>
+        <p>Community members have requested maintenance of public streetlights.</p>
+
+        <p class="support-count">
+            Supports: <span id="count3">9</span>
+        </p>
+
+        <button class="support-button" onclick="supportReport('count3', this)">
+            Support Report
+        </button>
+    </div>
+
+    <p id="supportMessage"></p>
+
+</main>
+
+<script>
+    function supportReport(countId, button) {
+        const count = document.getElementById(countId);
+
+        count.textContent = Number(count.textContent) + 1;
+
+        button.textContent = "Supported";
+        button.disabled = true;
+
+        document.getElementById("supportMessage").textContent =
+            "Your support was added on this page. Backend storage is not connected yet.";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soil Information | AwaazMap</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .soil-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.soil-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🌱 AwaazMap - Soil Information</h2>
+    <a href="/module/agriculture">Back to Agriculture</a>
+</header>
+
+<main class="soil-container">
+
+    <h1>Types of Soil</h1>
+    <p>
+        Learn about different soil types, their characteristics
+        and the crops commonly grown in them.
+    </p>
+
+    
+<section class="soil-grid">
+
+    <a href="/soil/alluvial" class="soil-card">
+        <h2>🌾 Alluvial Soil</h2>
+        <p><b>Characteristics:</b> Generally fertile and rich in minerals.</p>
+        <p><b>Suitable crops:</b> Rice, wheat, sugarcane.</p>
+        <b>Click to explore →</b>
+    </a>
+
+    <a href="/soil/black" class="soil-card">
+        <h2>🌱 Black Soil</h2>
+        <p><b>Characteristics:</b> Holds moisture and is often clay-rich.</p>
+        <p><b>Suitable crops:</b> Cotton, soybean, sorghum.</p>
+        <b>Click to explore →</b>
+    </a>
+
+    <a href="/soil/red" class="soil-card">
+        <h2>🍃 Red Soil</h2>
+        <p><b>Characteristics:</b> Red colour due to iron compounds.</p>
+        <p><b>Suitable crops:</b> Groundnut, millets, pulses.</p>
+        <b>Click to explore →</b>
+    </a>
+
+    <a href="/soil/laterite" class="soil-card">
+        <h2>🏜️ Laterite Soil</h2>
+        <p><b>Characteristics:</b> Develops in areas with heavy rainfall and leaching.</p>
+        <p><b>Suitable crops:</b> Tea, coffee, cashew.</p>
+        <b>Click to explore →</b>
+    </a>
+
+    <a href="/soil/sandy" class="soil-card">
+        <h2>🌿 Sandy Soil</h2>
+        <p><b>Characteristics:</b> Drains water quickly and has coarse particles.</p>
+        <p><b>Suitable crops:</b> Groundnut, watermelon, millets.</p>
+        <b>Click to explore →</b>
+    </a>
+
+    <a href="/soil/clayey" class="soil-card">
+        <h2>🌳 Clayey Soil</h2>
+        <p><b>Characteristics:</b> Fine particles with high water retention.</p>
+        <p><b>Suitable crops:</b> Rice and crops suited to moist conditions.</p>
+        <b>Click to explore →</b>
+    </a>
+
+</section>
+
+
+    <div class="soil-note">
+        <h3>💡 Soil Improvement Tips</h3>
+        <ul>
+            <li>Add suitable organic manure or compost.</li>
+            <li>Test soil before applying fertilizers.</li>
+            <li>Use crop rotation to maintain soil health.</li>
+            <li>Prevent soil erosion through proper land management.</li>
+        </ul>
+    </div>
+
+    <p>
+        <i>Note: Crop suitability depends on local climate,
+        soil conditions, drainage and farming practices.</i>
+    </p>
+
+</main>
+</body>
+</html>

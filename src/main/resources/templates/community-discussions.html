@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Discussions | AwaazMap</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .discussion-page {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .discussion-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .discussion-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .discussion-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+        .discussion-card h3 {
+            color: #245b3d;
+            margin-top: 0;
+        }
+
+        .discussion-date {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .discussion-button {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 18px;
+            background: #245b3d;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .discussion-button:hover {
+            background: #17452c;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #245b3d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Community & Awaaz</h2>
+</header>
+
+<main class="discussion-page">
+
+    <a th:href="@{/module/community}" class="back-button">
+        ← Back to Community
+    </a>
+
+    <div class="discussion-header">
+        <h1>Community Discussions</h1>
+        <p>Share ideas, discuss local issues and work together for positive change.</p>
+    </div>
+
+    <div class="discussion-list">
+
+        <div class="discussion-card">
+            <h3>Improving Cleanliness in Our Area</h3>
+            <p>How can residents work together to maintain cleanliness and proper waste management?</p>
+            <p class="discussion-date">Community topic · Sample discussion</p>
+            <a th:href="@{/community/comments}" class="discussion-button">
+                View Discussion
+            </a>
+        </div>
+
+        <div class="discussion-card">
+            <h3>Improving Road Conditions</h3>
+            <p>Share suggestions for reporting damaged roads and improving public infrastructure.</p>
+            <p class="discussion-date">Community topic · Sample discussion</p>
+            <a th:href="@{/community/comments}" class="discussion-button">
+                View Discussion
+            </a>
+        </div>
+
+        <div class="discussion-card">
+            <h3>Water Conservation Awareness</h3>
+            <p>What practical steps can our community take to save water?</p>
+            <p class="discussion-date">Community topic · Sample discussion</p>
+            <a th:href="@{/community/comments}" class="discussion-button">
+                View Discussion
+            </a>
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

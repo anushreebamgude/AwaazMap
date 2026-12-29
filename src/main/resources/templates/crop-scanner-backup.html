@@ -1,0 +1,1100 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Crop Scanner | AwaazMap</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .scanner-page {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .back-container {
+            text-align: left;
+            margin: 20px 0 35px;
+        }
+
+        .back-link {
+            color: #4b91c5;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: #256da5;
+            text-decoration: underline;
+        }
+
+        .scanner-heading,
+        .scanner-description {
+            text-align: center;
+        }
+
+        .scanner-heading {
+            margin-bottom: 15px;
+        }
+
+        .scanner-description {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .scanner-card {
+            max-width: 650px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+            text-align: center;
+        }
+
+        .upload-btn {
+            display: inline-block;
+            padding: 13px 25px;
+            background: #287c50;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 15px 0;
+        }
+
+        .upload-btn:hover {
+            background: #1d613d;
+        }
+
+        #imagePreview {
+            display: none;
+            max-width: 100%;
+            max-height: 300px;
+            margin: 20px auto;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+
+        #selectedFileName {
+            color: #555;
+            margin: 10px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .scan-btn {
+            padding: 13px 35px;
+            background: #287c50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .scan-btn:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        .scan-btn:hover:not(:disabled) {
+            background: #1d613d;
+        }
+
+        #statusMessage {
+            margin-top: 20px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .scanner-note {
+            color: #777;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .result-card {
+            display: none;
+            max-width: 650px;
+            margin: 25px auto 0;
+            padding: 25px;
+            background: #f5fbf7;
+            border: 1px solid #b9dfc8;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .result-card h2 {
+            color: #287c50;
+            text-align: center;
+        }
+
+        .result-label {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .result-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #245c3d;
+            overflow-wrap: anywhere;
+        }
+
+        .confidence-bar {
+            width: 100%;
+            height: 12px;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            width: 0;
+            background: #287c50;
+            transition: width 0.4s;
+        }
+
+        .confidence-warning {
+            display: none;
+            margin-top: 18px;
+            padding: 12px;
+            background: #fff3cd;
+            color: #765600;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        /* Suggested Crop Care */
+        #cropCareCard {
+            display: none;
+        }
+
+        #cropCareContent {
+            line-height: 1.7;
+            color: #444;
+        }
+
+        #cropCareContent h3 {
+            color: #287c50;
+            margin-top: 18px;
+        }
+
+        #cropCareContent ul {
+            padding-left: 22px;
+        }
+
+        .history-section {
+            margin-top: 45px;
+        }
+
+        .history-section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .history-toolbar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .delete-all-btn {
+            padding: 11px 18px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .delete-all-btn:hover {
+            background: #b52a37;
+        }
+
+        .delete-all-btn:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        #historyList {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            align-items: start;
+        }
+
+        .history-card {
+            align-self: start;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+            overflow-wrap: anywhere;
+            border-left: 4px solid #287c50;
+        }
+
+        .history-card h3 {
+            margin: 5px 0 15px;
+            font-size: 17px;
+            color: #287c50;
+        }
+
+        .history-card p {
+            color: #555;
+            font-size: 14px;
+            margin: 9px 0;
+        }
+
+        #emptyHistory {
+            text-align: center;
+            color: #777;
+            padding: 20px;
+            grid-column: 1 / -1;
+        }
+
+        #historyStatus {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .history-date {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .view-details-btn,
+        .delete-scan-btn {
+            margin-top: 12px;
+            padding: 9px 16px;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .view-details-btn {
+            background: #287c50;
+        }
+
+        .view-details-btn:hover {
+            background: #1d613d;
+        }
+
+        .delete-scan-btn {
+            margin-left: 8px;
+            background: #dc3545;
+        }
+
+        .delete-scan-btn:hover {
+            background: #b52a37;
+        }
+
+        .delete-scan-btn:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        .history-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid #ddd;
+        }
+
+        .history-details.show {
+            display: block;
+        }
+
+        .history-warning {
+            margin-top: 12px;
+            padding: 10px;
+            background: #fff3cd;
+            color: #765600;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .scanner-page {
+                padding: 12px;
+            }
+
+            .scanner-card {
+                padding: 20px 15px;
+            }
+
+            .back-link {
+                font-size: 17px;
+            }
+
+            .delete-scan-btn {
+                margin-left: 0;
+            }
+
+            .history-toolbar {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🌱 AwaazMap</h2>
+    <nav>
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/logout}">Logout</a>
+    </nav>
+</header>
+
+<main class="scanner-page">
+
+    <div class="back-container">
+        <a th:href="@{/dashboard}" class="back-link">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <h1 class="scanner-heading">🌿 AI Crop Scanner</h1>
+
+    <p class="scanner-description">
+        Upload a crop leaf image to receive an AI-generated assessment.
+    </p>
+
+    <section class="scanner-card">
+
+        <h2>Scan Your Crop</h2>
+
+        <p>Choose a crop image from your device or use your camera.</p>
+
+        <label for="cropImage" class="upload-btn">
+            📁 Choose Crop Image
+        </label>
+
+        <input
+            type="file"
+            id="cropImage"
+            accept="image/*"
+            capture="environment"
+            style="display:none;"
+        >
+
+        <p id="selectedFileName">No image selected.</p>
+
+        <img
+            id="imagePreview"
+            src=""
+            alt="Selected crop preview"
+        >
+
+        <div>
+            <button
+                type="button"
+                id="scanButton"
+                class="scan-btn"
+                disabled
+            >
+                🔍 Scan Crop
+            </button>
+        </div>
+
+        <p id="statusMessage" role="status" aria-live="polite"></p>
+
+        <p class="scanner-note">
+            Powered by AwaazMap's Java ONNX AI model.
+        </p>
+
+    </section>
+
+    <!-- Prediction Result -->
+    <section class="result-card" id="resultCard">
+
+        <h2>🌿 AI Scan Result</h2>
+
+        <p class="result-label">Predicted Disease / Class</p>
+        <p class="result-value" id="predictedClass">-</p>
+
+        <p class="result-label">Model Confidence Score</p>
+        <p class="result-value" id="confidenceValue">-</p>
+
+        <div class="confidence-bar">
+            <div class="confidence-fill" id="confidenceFill"></div>
+        </div>
+
+        <div class="confidence-warning" id="confidenceWarning" role="alert">
+            ⚠️ The model's confidence score is low.
+            This prediction is uncertain. Please do not treat it
+            as a confirmed disease diagnosis.
+        </div>
+
+        <p class="scanner-note">
+            AI predictions are preliminary and should be verified
+            by an agricultural expert.
+        </p>
+
+    </section>
+
+    <!-- Suggested Crop Care -->
+    <section class="result-card" id="cropCareCard">
+
+        <h2>🌱 Suggested Crop Care</h2>
+
+        <div id="cropCareContent"></div>
+
+        <p class="scanner-note">
+            These are general educational suggestions.
+            Confirm the diagnosis and treatment with an agricultural expert.
+        </p>
+
+    </section>
+
+    <!-- Scan History -->
+    <section class="history-section">
+
+        <h2>📋 Scan History</h2>
+
+        <p id="historyStatus" role="status" aria-live="polite">
+            Loading your scan history...
+        </p>
+
+        <div class="history-toolbar">
+            <button
+                type="button"
+                id="deleteAllButton"
+                class="delete-all-btn"
+                style="display:none;"
+            >
+                🗑 Delete All History
+            </button>
+        </div>
+
+        <div id="historyList">
+            <p id="emptyHistory">No scans uploaded yet.</p>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cropImage = document.getElementById("cropImage");
+    const imagePreview = document.getElementById("imagePreview");
+    const scanButton = document.getElementById("scanButton");
+    const statusMessage = document.getElementById("statusMessage");
+    const selectedFileName = document.getElementById("selectedFileName");
+
+    const historyList = document.getElementById("historyList");
+    const historyStatus = document.getElementById("historyStatus");
+    const deleteAllButton = document.getElementById("deleteAllButton");
+
+    const resultCard = document.getElementById("resultCard");
+    const predictedClass = document.getElementById("predictedClass");
+    const confidenceValue = document.getElementById("confidenceValue");
+    const confidenceFill = document.getElementById("confidenceFill");
+    const confidenceWarning = document.getElementById("confidenceWarning");
+
+    const cropCareCard = document.getElementById("cropCareCard");
+    const cropCareContent = document.getElementById("cropCareContent");
+
+    let selectedImage = null;
+
+    async function readJsonResponse(response) {
+
+        const responseText = await response.text();
+
+        if (!responseText.trim()) {
+            throw new Error("Server returned an empty response.");
+        }
+
+        try {
+            return JSON.parse(responseText);
+        } catch (error) {
+            throw new Error(
+                "Server returned an invalid response. Please check the backend console."
+            );
+        }
+    }
+
+    function formatDate(dateValue) {
+
+        if (!dateValue) {
+            return "Date unavailable";
+        }
+
+        const date = new Date(dateValue);
+
+        if (isNaN(date.getTime())) {
+            return dateValue;
+        }
+
+        return date.toLocaleString();
+    }
+
+    // General educational care guidance based on predicted class
+    function showCropCare(disease) {
+
+        const name = disease.toLowerCase();
+
+        let heading = "General Crop Care";
+        let carePoints = [
+            "Monitor the crop regularly for unusual leaf changes.",
+            "Keep the growing area clean and remove plant debris where appropriate.",
+            "Use clean water and follow suitable irrigation practices.",
+            "Seek local agricultural guidance before applying treatments."
+        ];
+
+        if (name.includes("early blight")) {
+
+            heading = "Early Blight - General Care";
+
+            carePoints = [
+                "Regularly inspect leaves for new spots or changes.",
+                "Avoid unnecessary wetting of foliage during irrigation.",
+                "Maintain suitable spacing and airflow between plants.",
+                "Remove affected plant debris where appropriate.",
+                "Ask an agricultural expert about locally approved management options."
+            ];
+
+        } else if (name.includes("late blight")) {
+
+            heading = "Late Blight - General Care";
+
+            carePoints = [
+                "Monitor plants frequently for rapidly changing leaf symptoms.",
+                "Avoid overhead irrigation where practical.",
+                "Maintain good airflow around plants.",
+                "Seek prompt advice from a local agricultural expert.",
+                "Follow local agricultural recommendations for disease management."
+            ];
+
+        } else if (name.includes("septoria")) {
+
+            heading = "Septoria Leaf Spot - General Care";
+
+            carePoints = [
+                "Inspect lower leaves regularly for changes.",
+                "Avoid splashing soil onto leaves during watering.",
+                "Remove fallen affected plant debris where appropriate.",
+                "Maintain good airflow around plants.",
+                "Ask an agricultural expert about locally suitable management."
+            ];
+
+        } else if (name.includes("healthy")) {
+
+            heading = "Healthy Crop - General Care";
+
+            carePoints = [
+                "Continue regular crop monitoring.",
+                "Maintain suitable irrigation and drainage.",
+                "Provide balanced nutrients based on soil requirements.",
+                "Keep the growing area free of unnecessary weeds.",
+                "Continue preventive crop care practices."
+            ];
+
+        } else if (name.includes("bacterial")) {
+
+            heading = "Bacterial Disease - General Care";
+
+            carePoints = [
+                "Avoid handling plants when foliage is wet.",
+                "Use clean tools and follow appropriate field hygiene.",
+                "Monitor nearby plants for similar symptoms.",
+                "Remove affected plant material only where appropriate.",
+                "Consult an agricultural expert for confirmation and management."
+            ];
+
+        } else if (name.includes("mosaic") || name.includes("virus")) {
+
+            heading = "Possible Viral Disease - General Care";
+
+            carePoints = [
+                "Monitor nearby plants for similar symptoms.",
+                "Keep tools and hands clean when moving between plants.",
+                "Check plants for possible insect-vector activity.",
+                "Ask an agricultural expert to confirm the suspected condition.",
+                "Follow local recommendations for managing affected plants."
+            ];
+
+        } else if (name.includes("leaf mold") || name.includes("mold")) {
+
+            heading = "Possible Leaf Mold - General Care";
+
+            carePoints = [
+                "Maintain good airflow around plants.",
+                "Avoid unnecessary moisture on foliage.",
+                "Monitor affected and nearby leaves.",
+                "Remove affected debris where appropriate.",
+                "Seek local agricultural guidance."
+            ];
+
+        }
+
+        cropCareContent.replaceChildren();
+
+        const headingElement = document.createElement("h3");
+        headingElement.textContent = heading;
+
+        const list = document.createElement("ul");
+
+        carePoints.forEach(function (point) {
+            const item = document.createElement("li");
+            item.textContent = point;
+            list.appendChild(item);
+        });
+
+        cropCareContent.append(headingElement, list);
+
+        cropCareCard.style.display = "block";
+    }
+
+    // Create individual history card
+    function createHistoryCard(scan) {
+
+        const historyCard = document.createElement("div");
+        historyCard.className = "history-card";
+
+        const title = document.createElement("h3");
+        title.textContent = scan.predictedDisease || "Unknown prediction";
+
+    
+        const scanId = document.createElement("p");
+        scanId.textContent = "Scan ID: " + scan.id;
+
+        const date = document.createElement("p");
+        date.className = "history-date";
+        date.textContent = "Date: " + formatDate(scan.scannedAt);
+
+        const diseaseResult = document.createElement("p");
+        diseaseResult.textContent =
+            "Prediction: " + (scan.predictedDisease || "Unavailable");
+
+        const hasConfidence =
+            scan.confidence !== null &&
+            scan.confidence !== undefined &&
+            Number.isFinite(Number(scan.confidence));
+
+        const confidenceResult = document.createElement("p");
+
+        confidenceResult.textContent = hasConfidence
+            ? "Model score: " + Number(scan.confidence).toFixed(2) + "%"
+            : "Model score: Unavailable";
+
+        const details = document.createElement("div");
+        details.className = "history-details";
+
+        const detailsId = document.createElement("p");
+        detailsId.textContent = "Scan ID: " + scan.id;
+
+        const detailsDisease = document.createElement("p");
+        detailsDisease.textContent =
+            "Predicted Disease: " + (scan.predictedDisease || "Unavailable");
+
+        const detailsConfidence = document.createElement("p");
+        detailsConfidence.textContent = hasConfidence
+            ? "Model Confidence: " + Number(scan.confidence).toFixed(2) + "%"
+            : "Model Confidence: Unavailable";
+
+        const detailsDate = document.createElement("p");
+        detailsDate.textContent =
+            "Scanned At: " + formatDate(scan.scannedAt);
+
+        const warning = document.createElement("div");
+        warning.className = "history-warning";
+        warning.textContent =
+            "⚠️ This is an AI-generated preliminary prediction, " +
+            "not a confirmed disease diagnosis. Please verify it " +
+            "with an agricultural expert.";
+
+        details.append(
+            detailsId,
+            detailsDisease,
+            detailsConfidence,
+            detailsDate,
+            warning
+        );
+
+        // View Details - only one crop can stay expanded
+        const detailsButton = document.createElement("button");
+
+        detailsButton.type = "button";
+        detailsButton.className = "view-details-btn";
+        detailsButton.textContent = "View Details";
+        detailsButton.setAttribute("aria-expanded", "false");
+
+        detailsButton.addEventListener("click", function () {
+
+            document.querySelectorAll(
+                "#historyList .history-details.show"
+            ).forEach(function (item) {
+
+                item.classList.remove("show");
+
+                const otherCard = item.closest(".history-card");
+
+                if (otherCard) {
+                    const otherButton =
+                        otherCard.querySelector(".view-details-btn");
+
+                    if (otherButton) {
+                        otherButton.textContent = "View Details";
+                        otherButton.setAttribute("aria-expanded", "false");
+                    }
+                }
+            });
+
+            details.classList.add("show");
+            detailsButton.textContent = "Hide Details";
+            detailsButton.setAttribute("aria-expanded", "true");
+        });
+
+        // Delete one scan
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-scan-btn";
+        deleteButton.textContent = "🗑 Delete Scan";
+
+        deleteButton.addEventListener("click", async function () {
+
+            if (!confirm(
+                "Are you sure you want to delete this scan record? " +
+                "This action cannot be undone."
+            )) {
+                return;
+            }
+
+            deleteButton.disabled = true;
+            deleteButton.textContent = "Deleting...";
+
+            try {
+
+                const response = await fetch(
+                    "/api/crop-scanner/history/" + encodeURIComponent(scan.id),
+                    {
+                        method: "DELETE",
+                        headers: {
+                            "Accept": "application/json"
+                        }
+                    }
+                );
+
+                const result = await readJsonResponse(response);
+
+                if (!response.ok || result.status !== "success") {
+                    throw new Error(
+                        result.message || "Unable to delete scan."
+                    );
+                }
+
+                statusMessage.textContent =
+                    "Scan history deleted successfully!";
+
+                await loadScanHistory();
+
+            } catch (error) {
+
+                statusMessage.textContent =
+                    "Delete failed: " + error.message;
+
+                deleteButton.disabled = false;
+                deleteButton.textContent = "🗑 Delete Scan";
+            }
+        });
+
+        historyCard.append(
+            title,
+            scanId,
+            date,
+            diseaseResult,
+            confidenceResult,
+            detailsButton,
+            deleteButton,
+            details
+        );
+
+        return historyCard;
+    }
+
+    // Load scan history
+    async function loadScanHistory() {
+
+        historyStatus.textContent = "Loading your scan history...";
+        historyList.innerHTML = "";
+        deleteAllButton.style.display = "none";
+
+        try {
+
+            const response = await fetch("/api/crop-scanner/history", {
+                method: "GET",
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            const scans = await readJsonResponse(response);
+
+            if (!response.ok) {
+                throw new Error(
+                    scans.message || "Unable to retrieve scan history."
+                );
+            }
+
+            if (!Array.isArray(scans)) {
+                throw new Error("Invalid history data received.");
+            }
+
+            if (scans.length === 0) {
+
+                historyStatus.textContent = "";
+
+                const emptyMessage = document.createElement("p");
+                emptyMessage.id = "emptyHistory";
+                emptyMessage.textContent = "No scans uploaded yet.";
+
+                historyList.appendChild(emptyMessage);
+                return;
+            }
+
+            scans.forEach(function (scan) {
+                historyList.appendChild(createHistoryCard(scan));
+            });
+
+            historyStatus.textContent =
+                "Showing " + scans.length + " saved scan(s).";
+
+            deleteAllButton.style.display = "inline-block";
+
+        } catch (error) {
+
+            historyStatus.textContent = error.message;
+
+            const errorMessage = document.createElement("p");
+            errorMessage.id = "emptyHistory";
+            errorMessage.textContent = error.message;
+
+            historyList.appendChild(errorMessage);
+        }
+    }
+
+    // Delete all scan history
+    deleteAllButton.addEventListener("click", async function () {
+
+        const confirmed = confirm(
+            "Are you sure you want to delete ALL your scan history?\n\n" +
+            "Every saved scan record will be permanently deleted.\n" +
+            "This action cannot be undone."
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        deleteAllButton.disabled = true;
+        deleteAllButton.textContent = "Deleting all...";
+
+        try {
+
+            const response = await fetch("/api/crop-scanner/history", {
+                method: "DELETE",
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            const result = await readJsonResponse(response);
+
+            if (!response.ok || result.status !== "success") {
+                throw new Error(
+                    result.message || "Unable to delete all scan history."
+                );
+            }
+
+            statusMessage.textContent =
+                "All your scan history has been deleted successfully!";
+
+            await loadScanHistory();
+
+        } catch (error) {
+
+            statusMessage.textContent =
+                "Delete All failed: " + error.message;
+
+        } finally {
+
+            deleteAllButton.disabled = false;
+            deleteAllButton.textContent = "🗑 Delete All History";
+        }
+    });
+
+    // Select image
+    cropImage.addEventListener("change", function (event) {
+
+        const file = event.target.files[0];
+
+        if (!file) {
+            selectedImage = null;
+            selectedFileName.textContent = "No image selected.";
+            scanButton.disabled = true;
+            imagePreview.style.display = "none";
+            return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+
+            statusMessage.textContent =
+                "Invalid file. Please select an image.";
+
+            cropImage.value = "";
+            selectedImage = null;
+            imagePreview.style.display = "none";
+            selectedFileName.textContent = "No image selected.";
+            scanButton.disabled = true;
+
+            return;
+        }
+
+        selectedImage = file;
+
+        selectedFileName.textContent =
+            "Selected: " + file.name;
+
+        statusMessage.textContent = "";
+        resultCard.style.display = "none";
+        cropCareCard.style.display = "none";
+
+        scanButton.disabled = true;
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+
+            imagePreview.src = event.target.result;
+            imagePreview.style.display = "block";
+            scanButton.disabled = false;
+        };
+
+        reader.onerror = function () {
+
+            statusMessage.textContent =
+                "Unable to preview this image.";
+
+            selectedImage = null;
+            scanButton.disabled = true;
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+    // Upload and scan image
+    scanButton.addEventListener("click", async function () {
+
+        if (!selectedImage) {
+
+            statusMessage.textContent =
+                "Please select a crop image first.";
+
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("image", selectedImage);
+
+        scanButton.disabled = true;
+
+        statusMessage.textContent =
+            "Uploading image and analysing with AI...";
+
+        resultCard.style.display = "none";
+        cropCareCard.style.display = "none";
+
+        try {
+
+            const response = await fetch("/api/crop-scanner/upload", {
+                method: "POST",
+                body: formData,
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            const result = await readJsonResponse(response);
+
+            if (!response.ok || result.status !== "success") {
+                throw new Error(
+                    result.message || "Image scanning failed."
+                );
+            }
+
+            const disease = result.predictedClass;
+            const confidence = Number(result.confidence);
+
+            if (
+                typeof disease !== "string" ||
+                !disease.trim() ||
+                !Number.isFinite(confidence) ||
+                confidence < 0 ||
+                confidence > 100
+            ) {
+                throw new Error(
+                    "Invalid prediction received from server."
+                );
+            }
+
+            predictedClass.textContent = disease;
+
+            confidenceValue.textContent =
+                confidence.toFixed(2) + "%";
+
+            confidenceFill.style.width =
+                confidence + "%";
+
+            confidenceWarning.style.display =
+                confidence < 60 ? "block" : "none";
+
+            resultCard.style.display = "block";
+
+            // Display care suggestions for the prediction
+            showCropCare(disease);
+
+            statusMessage.textContent =
+                "AI analysis completed successfully. Saving scan history...";
+
+            await loadScanHistory();
+
+            statusMessage.textContent =
+                "AI analysis completed successfully.";
+
+        } catch (error) {
+
+            statusMessage.textContent =
+                "Scan failed: " + error.message;
+
+        } finally {
+
+            scanButton.disabled = false;
+        }
+    });
+
+    // Load history when page opens
+    loadScanHistory();
+
+});
+</script>
+
+</body>
+</html>

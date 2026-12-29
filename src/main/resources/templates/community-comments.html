@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comments & Replies | AwaazMap</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .comments-page {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .comment-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .comment {
+            background: #f5f7f5;
+            padding: 14px;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        .reply {
+            margin-left: 25px;
+            padding: 12px;
+            border-left: 3px solid #245b3d;
+            background: #f9faf9;
+        }
+
+        .comment-form textarea {
+            width: 100%;
+            min-height: 90px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+
+        .comment-form button {
+            margin-top: 10px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #245b3d;
+            color: white;
+            cursor: pointer;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #245b3d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .comment-message {
+            color: #245b3d;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Community & Awaaz</h2>
+</header>
+
+<main class="comments-page">
+
+    <a th:href="@{/community/discussions}" class="back-button">
+        ← Back to Discussions
+    </a>
+
+    <h1>Comments & Replies</h1>
+    <p>Share your thoughts and discuss community issues.</p>
+
+    <div class="comment-card">
+
+        <h2>Improving Cleanliness in Our Area</h2>
+
+        <p>
+            How can residents work together to maintain cleanliness
+            and proper waste management?
+        </p>
+
+        <hr>
+
+        <h3>Community Comments</h3>
+
+        <div id="commentList">
+
+            <div class="comment">
+                <strong>Community Member 1</strong>
+                <p>We should organize regular cleanliness drives.</p>
+
+                <div class="reply">
+                    <strong>Community Member 2</strong>
+                    <p>Awareness campaigns can also help.</p>
+                </div>
+            </div>
+
+            <div class="comment">
+                <strong>Community Member 3</strong>
+                <p>Proper waste collection facilities are important.</p>
+            </div>
+
+        </div>
+
+        <h3>Add Your Comment</h3>
+
+        <form class="comment-form" id="commentForm">
+            <textarea id="commentText"
+                placeholder="Write your comment here..."
+                required></textarea>
+
+            <button type="submit">Add Comment</button>
+        </form>
+
+        <p id="commentMessage" class="comment-message"></p>
+
+    </div>
+
+</main>
+
+<script>
+    const form = document.getElementById("commentForm");
+    const commentText = document.getElementById("commentText");
+    const commentList = document.getElementById("commentList");
+    const message = document.getElementById("commentMessage");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const text = commentText.value.trim();
+
+        if (!text) {
+            message.textContent = "Please enter a comment.";
+            return;
+        }
+
+        const comment = document.createElement("div");
+        comment.className = "comment";
+
+        const author = document.createElement("strong");
+        author.textContent = "You";
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+
+        comment.appendChild(author);
+        comment.appendChild(paragraph);
+
+        commentList.appendChild(comment);
+
+        commentText.value = "";
+        message.textContent =
+            "Comment added on this page. Backend storage is not connected yet.";
+    });
+</script>
+
+</body>
+</html>

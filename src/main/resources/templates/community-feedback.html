@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suggestions & Feedback | AwaazMap</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .feedback-page {
+            max-width: 750px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .feedback-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+        .feedback-form label {
+            display: block;
+            margin-top: 16px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        .feedback-form input,
+        .feedback-form select,
+        .feedback-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        .feedback-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .feedback-form button {
+            margin-top: 20px;
+            padding: 12px 22px;
+            background: #245b3d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .feedback-message {
+            margin-top: 15px;
+            color: #245b3d;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #245b3d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Community & Awaaz</h2>
+</header>
+
+<main class="feedback-page">
+
+    <a th:href="@{/module/community}" class="back-button">
+        ← Back to Community
+    </a>
+
+    <div class="feedback-card">
+
+        <h1>Suggestions & Feedback</h1>
+
+        <p>
+            Share your ideas and suggestions to help improve
+            AwaazMap and your community.
+        </p>
+
+        <form class="feedback-form" id="feedbackForm">
+
+            <label for="name">Name</label>
+            <input type="text" id="name"
+                   placeholder="Enter your name" required>
+
+            <label for="category">Feedback Category</label>
+            <select id="category" required>
+                <option value="">Select a category</option>
+                <option value="Website Improvement">Website Improvement</option>
+                <option value="Community Support">Community Support</option>
+                <option value="Agriculture">Agriculture</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="feedback">Your Suggestion or Feedback</label>
+            <textarea id="feedback"
+                      placeholder="Write your feedback here..."
+                      required></textarea>
+
+            <button type="submit">Submit Feedback</button>
+
+        </form>
+
+        <p id="feedbackMessage" class="feedback-message"></p>
+
+    </div>
+
+</main>
+
+<script>
+    document.getElementById("feedbackForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const category = document.getElementById("category").value;
+            const feedback = document.getElementById("feedback").value.trim();
+
+            if (!name || !category || !feedback) {
+                document.getElementById("feedbackMessage").textContent =
+                    "Please complete all fields.";
+                return;
+            }
+
+            document.getElementById("feedbackMessage").textContent =
+                "Thank you! Your feedback is ready. Backend storage is not connected yet.";
+
+            this.reset();
+        });
+</script>
+
+</body>
+</html>

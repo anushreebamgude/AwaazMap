@@ -1,0 +1,7 @@
+<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Register | AwaazMap</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body class="auth-bg"><form class="auth-card" method="post" action="/register"><a href="/" class="brand">📍 AwaazMap<small>Every Voice Matters</small></a><span class="eyebrow">JOIN THE COMMUNITY</span><h1>Create your account</h1><p>One account to access your AwaazMap workspace.</p><p class="error" th:if="${error}" th:text="${error}"></p>
+<label>Full name<input name="name" type="text" placeholder="Enter your full name" autocomplete="name" required></label>
+<label>Email address<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required></label>
+<label>Phone number<div class="phone-input"><span>🇮🇳 +91</span><input type="tel" name="phone" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" inputmode="numeric" autocomplete="tel-national" required></div></label>
+<label>Password<input type="password" name="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required></label>
+<button class="btn auth-submit" type="submit">Create Account <span>→</span></button><small>Already registered? <a href="/login">Login</a></small><p class="auth-note">Your details are used to create your account. Never share your password.</p></form></body></html>

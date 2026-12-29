@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Details | AwaazMap</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .details-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .details-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .details-card h2 {
+            color: #238b45;
+        }
+
+        .details-card p {
+            line-height: 1.8;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #238b45;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🌦️ AwaazMap</h2>
+</header>
+
+<main class="details-container">
+    <div class="details-card">
+
+        <h2 th:if="${weatherType == 'temperature'}">🌡️ Temperature</h2>
+        <h2 th:if="${weatherType == 'humidity'}">💧 Humidity</h2>
+        <h2 th:if="${weatherType == 'rainfall'}">🌧️ Rainfall</h2>
+        <h2 th:if="${weatherType == 'wind'}">💨 Wind Speed</h2>
+
+        <div th:if="${weatherType == 'temperature'}">
+            <p>Temperature tells us how hot or cold the atmosphere is.</p>
+            <p>It is measured in degrees Celsius (°C).</p>
+            <p>It helps farmers plan irrigation and crop activities.</p>
+        </div>
+
+        <div th:if="${weatherType == 'humidity'}">
+            <p>Humidity is the amount of water vapour present in the air.</p>
+            <p>It is generally expressed as a percentage (%).</p>
+            <p>High humidity can influence crop diseases and plant growth.</p>
+        </div>
+
+        <div th:if="${weatherType == 'rainfall'}">
+            <p>Rainfall is water that falls from clouds as rain.</p>
+            <p>It is commonly measured in millimetres (mm).</p>
+            <p>Rainfall information helps farmers plan irrigation and sowing.</p>
+        </div>
+
+        <div th:if="${weatherType == 'wind'}">
+            <p>Wind speed tells us how fast air is moving.</p>
+            <p>It is commonly measured in kilometres per hour (km/h).</p>
+            <p>Wind conditions can affect spraying, irrigation and crop growth.</p>
+        </div>
+
+        <a th:href="@{/module/agriculture/weather-updates}" class="back-link">
+            ← Back to Weather Updates
+        </a>
+
+    </div>
+</main>
+
+</body>
+</html>

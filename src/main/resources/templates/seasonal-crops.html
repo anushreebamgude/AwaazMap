@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seasonal Crops | AwaazMap</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+       .season-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.season-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a class="brand" href="/dashboard">
+        📍 AwaazMap
+        <small>Every Voice Matters</small>
+    </a>
+
+    <nav>
+        <a href="/module/agriculture">Agriculture</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+</header>
+
+<main class="season-page">
+
+    <a class="back-link" href="/module/agriculture">
+        ← Back to Agriculture
+    </a>
+
+    <h1>🌾 Seasonal Crops in India</h1>
+
+    <p class="season-intro">
+        India has three major crop-growing seasons.
+        Farmers select crops according to rainfall,
+        temperature, soil and water availability.
+    </p>
+
+    <!-- KHARIF SEASON -->
+    <section class="season-section">
+        <h2>🌧️ Kharif Season (Monsoon)</h2>
+        <p>Generally sown with the arrival of monsoon rains.</p>
+
+        <div class="season-grid">
+
+          <a href="/crop/rice?from=seasonal-crops" class="season-card">
+    <h3>🌾 Rice</h3>
+    <span class="season-label">Kharif</span>
+    <p>Grown in areas with suitable rainfall
+       and water availability.</p>
+</a>
+
+           <a href="/crop/maize?from=seasonal-crops" class="season-card">
+    <h3>🌽 Maize</h3>
+    <span class="season-label">Kharif</span>
+    <p>Used as food, animal feed and
+       for industrial purposes.</p>
+</a>
+
+          <a href="/crop/groundnut?from=seasonal-crops" class="season-card">
+    <h3>🥜 Groundnut</h3>
+    <span class="season-label">Kharif</span>
+    <p>An important oilseed crop grown
+       in suitable warm conditions.</p>
+</a>
+
+        </div>
+    </section>
+
+    <!-- RABI SEASON -->
+    <section class="season-section">
+        <h2>❄️ Rabi Season (Winter)</h2>
+        <p>Generally sown during the cooler months.</p>
+
+        <div class="season-grid">
+<a href="/crop/wheat?from=seasonal-crops" class="season-card">
+    <h3>🌱 Wheat</h3>
+    <span class="season-label">Rabi</span>
+    <p>A major cereal crop that grows
+       well in cool weather.</p>
+</a>
+
+         <a href="/crop/gram?from=seasonal-crops" class="season-card">
+    <h3>🫘 Gram</h3>
+    <span class="season-label">Rabi</span>
+    <p>An important pulse crop and
+       source of plant protein.</p>
+</a>
+
+          <a href="/crop/mustard?from=seasonal-crops" class="season-card">
+    <h3>🌿 Mustard</h3>
+    <span class="season-label">Rabi</span>
+    <p>An oilseed crop grown during
+       the winter season.</p>
+</a>
+
+        </div>
+    </section>
+
+    <!-- ZAID SEASON -->
+    <section class="season-section">
+        <h2>☀️ Zaid Season (Summer)</h2>
+        <p>Grown between the Rabi and Kharif seasons,
+           generally with irrigation.</p>
+
+        <div class="season-grid">
+
+           <a href="/crop/watermelon?from=seasonal-crops" class="season-card">
+    <h3>🍉 Watermelon</h3>
+    <span class="season-label">Zaid</span>
+    <p>A summer fruit crop that needs
+       warm conditions.</p>
+</a>
+
+            <a href="/crop/cucumber?from=seasonal-crops" class="season-card">
+    <h3>🥒 Cucumber</h3>
+    <span class="season-label">Zaid</span>
+    <p>A short-duration crop commonly
+       grown in warm weather.</p>
+</a>
+
+           <a href="/crop/muskmelon?from=seasonal-crops" class="season-card">
+    <h3>🌱 Muskmelon</h3>
+    <span class="season-label">Zaid</span>
+    <p>A summer fruit crop grown in
+       suitable warm conditions.</p>
+</a>
+        </div>
+    </section>
+
+    <p>
+        <b>Note:</b> Crop seasons can vary by region,
+        rainfall and local farming conditions.
+    </p>
+
+</main>
+
+</body>
+</html>

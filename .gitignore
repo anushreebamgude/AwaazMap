@@ -1,0 +1,61 @@
+
+# ==================================
+# JAVA AND MAVEN
+# ==================================
+target/
+*.class
+*.jar
+*.war
+
+# ==================================
+# PYTHON
+# ==================================
+__pycache__/
+*.pyc
+*.pyo
+
+# Python virtual environments
+venv/
+venv312/
+venv*/
+ai-crop-service/venv/
+ai-crop-service/venv312/
+
+# ==================================
+# ENVIRONMENT AND SECRET FILES
+# ==================================
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# ==================================
+# AI DATASETS
+# ==================================
+ai-crop-service/dataset/*.zip
+
+# ==================================
+# IDE FILES
+# ==================================
+.idea/
+.vscode/
+*.iml
+
+# ==================================
+# LOGS AND TEMPORARY FILES
+# ==================================
+*.log
+*.tmp
+error.txt
+startup-error.txt
+
+# ==================================
+# OPERATING SYSTEM FILES
+# ==================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Exclude PlantVillage training dataset
+ai-crop-service/dataset/
+ai-crop-service/dataset/

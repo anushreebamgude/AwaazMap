@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Community Activity | AwaazMap</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .activity-page {
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .activity-card {
+            background: white;
+            padding: 22px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+        .activity-type {
+            color: #245b3d;
+            font-weight: bold;
+        }
+
+        .activity-date {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .activity-status {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #eef6ef;
+            color: #245b3d;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #245b3d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            background: #f5f7f5;
+            padding: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Community & Awaaz</h2>
+</header>
+
+<main class="activity-page">
+
+    <a th:href="@{/module/community}" class="back-button">
+        ← Back to Community
+    </a>
+
+    <h1>My Community Activity</h1>
+
+    <p>
+        Review your community posts, comments, reports
+        and participation.
+    </p>
+
+    <section class="activity-card">
+        <h2>My Activity Summary</h2>
+
+        <p>Community Posts: <strong>0</strong></p>
+        <p>Comments: <strong>0</strong></p>
+        <p>Reports Supported: <strong>0</strong></p>
+        <p>Poll Participation: <strong>0</strong></p>
+        <p>Validations Submitted: <strong>0</strong></p>
+    </section>
+
+    <h2>Recent Activity</h2>
+
+    <div class="activity-card">
+        <p class="activity-type">Community Posts</p>
+        <div class="empty-message">
+            No community posts available yet.
+        </div>
+    </div>
+
+    <div class="activity-card">
+        <p class="activity-type">Comments & Replies</p>
+        <div class="empty-message">
+            No comments available yet.
+        </div>
+    </div>
+
+    <div class="activity-card">
+        <p class="activity-type">Supported Reports</p>
+        <div class="empty-message">
+            No supported reports available yet.
+        </div>
+    </div>
+
+    <div class="activity-card">
+        <p class="activity-type">Poll Participation</p>
+        <div class="empty-message">
+            No poll participation available yet.
+        </div>
+    </div>
+
+    <div class="activity-card">
+        <p class="activity-type">Anonymous Validations</p>
+        <div class="empty-message">
+            No validation records available yet.
+        </div>
+    </div>
+
+    <p class="activity-date">
+        Activity history will appear here after backend integration.
+    </p>
+
+</main>
+
+</body>
+</html>
