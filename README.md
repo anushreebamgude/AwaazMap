@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AwaazMap — Spring Boot + Maven + MySQL
 
 This project is a Java 21 / Spring Boot 3.5.6 starter with a Thymeleaf frontend and MySQL persistence for user registration/login.
@@ -23,3 +24,58 @@ Existing database compatibility: the `users` table shown in the supplied schema 
 
 ## Ownership
 Isha: common frontend UI, public pages, login/register UI, dashboard, module/sub-module navigation, report form UI and responsive styling. Riya: backend APIs/auth/report persistence integration. Akshata: database and mapping plus Women Safety/Healthcare feature implementation. Anushree: AI/ML analysis and duplicate detection.
+=======
+# AwaazMap
+AI-Powered Community Problem Reporting and Agriculture Support Platform
+>>>>>>> c289c8e311e2851985f710fd2c358ccb1d0a054c
+# AwaazMap — AI-Powered Community Problem Reporting and Agriculture Support Platform
+
+## Technology Stack
+- Java 21
+- Spring Boot 3.5.6
+- Maven
+- MySQL
+- Thymeleaf
+- HTML, CSS and JavaScript
+- Python
+- ONNX AI Model
+
+## Project Overview
+AwaazMap is a platform designed to help communities report local problems and access agriculture-related support through technology and AI.
+
+## Main Features
+- User registration and login.
+- Responsive user dashboard.
+- Community & Awaaz.
+- Agriculture information and support.
+- AI Crop Scanner.
+- Women Safety.
+- Healthcare.
+- Explore Map.
+- Weather updates.
+
+## Project Structure
+- `src/` — Java backend and frontend templates.
+- `ai-crop-service/` — Python AI crop service.
+- `models/` — AI model files.
+- `database/` — Database creation script.
+- `pom.xml` — Maven configuration.
+
+## Setup Requirements
+1. Install JDK 21.
+2. Install Maven.
+3. Install MySQL Server and MySQL Workbench.
+4. Create the database using `database/create_database.sql`.
+5. Configure your database username and the `DB_PASSWORD` environment variable.
+6. Open the project folder containing `pom.xml`.
+7. Run `mvn spring-boot:run`.
+8. Visit `http://localhost:8080`.
+
+## Important Note
+Some features require further backend API integration, database configuration, external services and testing.
+
+## Team Contributions
+- Isha — Frontend development.
+- Riya — Backend development.
+- Akshata — Database and feature implementation.
+- Anushree — AI/ML development.
